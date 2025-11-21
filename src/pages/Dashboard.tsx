@@ -1,0 +1,241 @@
+import { Users, Stethoscope, TestTube, CreditCard } from "lucide-react";
+import DashboardLayout from "@/components/DashboardLayout";
+import StatCard from "@/components/StatCard";
+import ChartCard from "@/components/ChartCard";
+import {
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Legend,
+} from "recharts";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const weeklyAppointmentsData = [
+  { day: "M", appointments: 45 },
+  { day: "T", appointments: 52 },
+  { day: "W", appointments: 38 },
+  { day: "Th", appointments: 65 },
+  { day: "F", appointments: 55 },
+  { day: "ST", appointments: 30 },
+  { day: "S", appointments: 25 },
+];
+
+const newPatientsData = [
+  { day: "M", patients: 12 },
+  { day: "T", patients: 15 },
+  { day: "W", patients: 10 },
+  { day: "Th", patients: 18 },
+  { day: "F", patients: 14 },
+  { day: "ST", patients: 8 },
+  { day: "S", patients: 6 },
+];
+
+const testData = [
+  { day: "M", tests: 28 },
+  { day: "T", tests: 32 },
+  { day: "W", tests: 25 },
+  { day: "Th", tests: 35 },
+  { day: "F", tests: 30 },
+  { day: "ST", tests: 18 },
+  { day: "S", tests: 15 },
+];
+
+const Dashboard = () => {
+  return (
+    <DashboardLayout>
+      <div className="space-y-6">
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StatCard
+            title="Total Doctors"
+            value="0"
+            icon={Stethoscope}
+            variant="primary"
+          />
+          <StatCard
+            title="Total Employees"
+            value="0"
+            icon={Users}
+            variant="secondary"
+          />
+          <StatCard
+            title="Type of tests"
+            value="0"
+            icon={TestTube}
+            variant="primary"
+          />
+          <StatCard
+            title="Patients with Cards"
+            value="0"
+            icon={CreditCard}
+            variant="secondary"
+          />
+        </div>
+
+        {/* Collection and Tests Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ChartCard title="Today's Collection">
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-primary">₹25,000/-</div>
+              <div className="text-sm text-secondary font-medium">
+                Up 10% ↑
+              </div>
+            </div>
+          </ChartCard>
+
+          <ChartCard title="Today's Tests">
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-primary">0</div>
+              <div className="text-sm text-muted-foreground">% -</div>
+            </div>
+          </ChartCard>
+
+          <ChartCard title="Today's Radiology">
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-primary">0</div>
+              <div className="text-sm text-muted-foreground">% -</div>
+            </div>
+          </ChartCard>
+
+          <ChartCard title="Today's Pathology">
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-primary">0</div>
+              <div className="text-sm text-muted-foreground">% -</div>
+            </div>
+          </ChartCard>
+        </div>
+
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <ChartCard title="Weekly Appointments" onViewDetails={() => {}}>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={weeklyAppointmentsData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis
+                  dataKey="day"
+                  tick={{ fill: "hsl(var(--muted-foreground))" }}
+                />
+                <YAxis tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "var(--radius)",
+                  }}
+                />
+                <Bar dataKey="appointments" fill="hsl(var(--primary))" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartCard>
+
+          <ChartCard title="New Patients" onViewDetails={() => {}}>
+            <ResponsiveContainer width="100%" height={200}>
+              <LineChart data={newPatientsData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis
+                  dataKey="day"
+                  tick={{ fill: "hsl(var(--muted-foreground))" }}
+                />
+                <YAxis tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "var(--radius)",
+                  }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="patients"
+                  stroke="hsl(var(--secondary))"
+                  strokeWidth={2}
+                  dot={{ fill: "hsl(var(--secondary))", r: 4 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </ChartCard>
+
+          <ChartCard title="Test Data" onViewDetails={() => {}}>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={testData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis
+                  dataKey="day"
+                  tick={{ fill: "hsl(var(--muted-foreground))" }}
+                />
+                <YAxis tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "var(--radius)",
+                  }}
+                />
+                <Bar dataKey="tests" fill="hsl(var(--chart-green))" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartCard>
+        </div>
+
+        {/* Tables Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ChartCard title="Doctor's Efficiency">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>DOCTOR</TableHead>
+                  <TableHead>NUMBER OF PATIENTS</TableHead>
+                  <TableHead>PRESCRIBED TESTS</TableHead>
+                  <TableHead>REVENUE GENERATED</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center text-muted-foreground">
+                    No data available
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </ChartCard>
+
+          <ChartCard title="Monthly Income Summary">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>TYPE</TableHead>
+                  <TableHead>TOTAL INCOME</TableHead>
+                  <TableHead>CASH</TableHead>
+                  <TableHead>ONLINE</TableHead>
+                  <TableHead>REFUND</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    No data found
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </ChartCard>
+        </div>
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default Dashboard;
