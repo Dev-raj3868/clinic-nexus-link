@@ -11,15 +11,59 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Profile {
+  full_name: string;
+  clinic_name: string;
+  shift: string;
+}
 
 export function DashboardNavbar() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (!user) return;
+      
+      const { data } = await supabase
+        .from("profiles")
+        .select("full_name, clinic_name, shift")
+        .eq("id", user.id)
+        .single();
+
+      if (data) {
+        setProfile(data);
+      }
+    };
+
+    fetchProfile();
+  }, [user]);
+
+  const handleLogout = async () => {
+    await signOut();
+  };
+
+  const handleProfile = () => {
+    navigate("/profile");
+  };
   return (
     <header className="h-16 border-b border-border bg-card px-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-4">
         <SidebarTrigger />
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Welcome,</span>
-          <span className="font-semibold text-foreground">Dr. Sarah Johnson</span>
+        <div className="flex flex-col">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Welcome,</span>
+            <span className="font-semibold text-foreground">{profile?.full_name || "Doctor"}</span>
+          </div>
+          <span className="text-xs text-muted-foreground">
+            {profile?.clinic_name || "Loading..."} • {profile?.shift || ""}
+          </span>
         </div>
       </div>
 
@@ -35,7 +79,7 @@ export function DashboardNavbar() {
 
       <div className="flex items-center gap-3">
         <span className="text-sm text-muted-foreground hidden sm:block">
-          City General Hospital
+          {profile?.clinic_name || "Hospital"}
         </span>
 
         <DropdownMenu>
@@ -48,24 +92,9 @@ export function DashboardNavbar() {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel>Notifications</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium">New patient registered</p>
-                <p className="text-xs text-muted-foreground">John Doe has been added to the system</p>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium">Lab results ready</p>
-                <p className="text-xs text-muted-foreground">Blood test results for patient #1234</p>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium">Appointment reminder</p>
-                <p className="text-xs text-muted-foreground">3 appointments scheduled for today</p>
-              </div>
-            </DropdownMenuItem>
+            <div className="p-2">
+              <p className="text-sm text-muted-foreground">No new notifications</p>
+            </div>
           </DropdownMenuContent>
         </DropdownMenu>
 
@@ -74,7 +103,7 @@ export function DashboardNavbar() {
             <Button variant="ghost" size="icon">
               <Avatar className="h-8 w-8">
                 <AvatarFallback className="bg-primary text-primary-foreground">
-                  SJ
+                  {profile?.full_name ? profile.full_name.charAt(0).toUpperCase() : "D"}
                 </AvatarFallback>
               </Avatar>
             </Button>
@@ -82,13 +111,12 @@ export function DashboardNavbar() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleProfile}>
               <User className="mr-2 h-4 w-4" />
               Profile
             </DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive">
+            <DropdownMenuItem onClick={handleLogout} className="text-destructive">
               Logout
             </DropdownMenuItem>
           </DropdownMenuContent>
