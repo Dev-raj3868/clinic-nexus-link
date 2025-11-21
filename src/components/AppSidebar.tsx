@@ -2,11 +2,7 @@ import {
   LayoutDashboard,
   Users,
   FileText,
-  ClipboardList,
   UserCog,
-  Briefcase,
-  DollarSign,
-  Activity,
   Calendar,
   Settings,
   LogOut,
@@ -14,6 +10,7 @@ import {
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import Logo from "./Logo";
+import { supabase } from "@/integrations/supabase/client";
 
 import {
   Sidebar,
@@ -31,28 +28,18 @@ import {
 
 const mainItems = [
   { title: "Home", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Diagnostics", url: "/diagnostics", icon: Activity },
-  { title: "Doctor", url: "/doctor", icon: UserCog },
-  { title: "Report", url: "/report", icon: FileText },
-  { title: "Vaccine", url: "/vaccine", icon: ClipboardList },
-  { title: "Ambulance", url: "/ambulance", icon: Briefcase },
-  { title: "Oxygen", url: "/oxygen", icon: Activity },
+  { title: "Patients", url: "/patients", icon: Users },
+  { title: "Doctors", url: "/doctors", icon: UserCog },
+  { title: "Prescriptions", url: "/prescriptions", icon: FileText },
+  { title: "Appointments", url: "/appointments", icon: Calendar },
 ];
 
 const managementItems = [
-  { title: "Profiling", url: "/profiling", icon: Users },
-  { title: "Costing", url: "/costing", icon: DollarSign },
-  { title: "Inventory Management", url: "/inventory", icon: ClipboardList },
-  { title: "Account Management", url: "/account", icon: DollarSign },
-  { title: "Doctor Management", url: "/doctor-management", icon: UserCog },
-  { title: "Employee Management", url: "/employee", icon: Users },
+  { title: "Profile", url: "/profile", icon: Users },
 ];
 
 const otherItems = [
-  { title: "Status", url: "/status", icon: Activity },
-  { title: "Bill/Report", url: "/bill-report", icon: FileText },
-  { title: "Membership", url: "/membership", icon: Users },
-  { title: "IPAC", url: "/ipac", icon: Calendar },
+  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function AppSidebar() {
@@ -137,19 +124,14 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-border p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <NavLink to="/settings">
-                <Settings className="h-4 w-4" />
-                <span>Settings</span>
-              </NavLink>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <NavLink to="/auth">
+            <SidebarMenuButton asChild onClick={() => {}}>
+              <button onClick={() => {
+                supabase.auth.signOut();
+                window.location.href = '/auth';
+              }}>
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
-              </NavLink>
+              </button>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
