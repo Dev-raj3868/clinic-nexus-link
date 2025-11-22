@@ -1,3 +1,4 @@
+// Dashboard page with quick actions and statistics
 import { Users, Stethoscope, TestTube, CreditCard, FileText } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 import StatCard from "@/components/StatCard";
