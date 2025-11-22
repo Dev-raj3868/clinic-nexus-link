@@ -78,10 +78,6 @@ export function DashboardNavbar() {
       </div>
 
       <div className="flex items-center gap-3">
-        <span className="text-sm text-muted-foreground hidden sm:block">
-          {profile?.clinic_name || "Hospital"}
-        </span>
-
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative">

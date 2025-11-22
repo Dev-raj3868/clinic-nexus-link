@@ -1,4 +1,4 @@
-import { Users, Stethoscope, TestTube, CreditCard } from "lucide-react";
+import { Users, Stethoscope, TestTube, CreditCard, FileText } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 import StatCard from "@/components/StatCard";
 import ChartCard from "@/components/ChartCard";
@@ -57,6 +57,39 @@ const Dashboard = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-shadow">
+            <h3 className="text-white text-xl font-semibold mb-2">Add Prescription</h3>
+            <p className="text-green-100 text-sm mb-4">Create new patient prescription</p>
+            <div className="flex justify-center">
+              <FileText className="w-16 h-16 text-white" />
+            </div>
+          </div>
+          
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-shadow">
+            <h3 className="text-white text-xl font-semibold mb-2">Manage Records</h3>
+            <p className="text-blue-100 text-sm mb-4">View and update patient records</p>
+            <div className="flex justify-center">
+              <Users className="w-16 h-16 text-white" />
+            </div>
+          </div>
+          
+          <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-shadow">
+            <h3 className="text-white text-xl font-semibold mb-2">Manage Patients</h3>
+            <p className="text-yellow-100 text-sm mb-4">Add and manage patient information</p>
+            <div className="flex justify-center">
+              <Users className="w-16 h-16 text-white" />
+            </div>
+          </div>
+        </div>
+
+        {/* Today's Appointments */}
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 className="text-red-900 font-semibold mb-2">Today's Appointments / Follow-Ups (0)</h3>
+          <p className="text-red-600">No appointments available</p>
+        </div>
+
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard
