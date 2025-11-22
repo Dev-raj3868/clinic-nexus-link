@@ -135,7 +135,7 @@ const Auth = () => {
       <Card className="w-full max-w-md border-border shadow-lg">
         <CardHeader className="space-y-4 text-center">
           <div className="flex justify-center">
-            <Logo className="w-20 h-20 rounded-full object-cover" />
+            <Logo className="w-32 h-32 object-contain" />
           </div>
           <div>
             <CardTitle className="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
